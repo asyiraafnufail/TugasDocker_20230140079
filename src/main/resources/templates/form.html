@@ -1,21 +1,45 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Form Input</title>
+    <meta charset="UTF-8">
+    <title>Input Mahasiswa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-<h2>Form Input Mahasiswa</h2>
-<form th:action="@{/save}" th:object="${user}" method="post">
-    <label>Nama:</label><br>
-    <input type="text" th:field="*{nama}" required><br>
-    <label>NIM:</label><br>
-    <input type="text" th:field="*{nim}" required><br>
-    <label>Jenis Kelamin:</label><br>
-    <input type="radio" th:field="*{jenisKelamin}" value="Laki-laki"> Laki-laki<br>
-    <input type="radio" th:field="*{jenisKelamin}" value="Perempuan"> Perempuan<br><br>
-    <button type="submit">Submit</button>
-</form>
-<br>
-<a th:href="@{/home}">Kembali ke Home</a>
+<body class="bg-light py-5">
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="bg-white p-4 rounded shadow-sm">
+                <h2 class="mb-4">Form Input Mahasiswa</h2>
+                <hr>
+                <form th:action="@{/save}" th:object="${user}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Nama Lengkap</label>
+                        <input type="text" th:field="*{nama}" class="form-control" placeholder="Masukkan nama..." required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">NIM</label>
+                        <input type="text" th:field="*{nim}" class="form-control" placeholder="Masukkan NIM..." required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label d-block">Jenis Kelamin</label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" th:field="*{jenisKelamin}" value="Laki-laki" id="laki">
+                            <label class="form-check-label" for="laki">Laki-laki</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" th:field="*{jenisKelamin}" value="Perempuan" id="perempuan">
+                            <label class="form-check-label" for="perempuan">Perempuan</label>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary px-4">Submit</button>
+                        <a th:href="@{/home}" class="btn btn-secondary px-4">Kembali</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 </body>
 </html>
